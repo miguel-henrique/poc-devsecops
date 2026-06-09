@@ -32,8 +32,8 @@ resource "docker_container" "postgres" {
     ]
   }
 
-  # Security posture: do not grant elevated privileges (Checkov flags privileged=true).
-  privileged = false
+  # Intentional vulnerable setting for security demo branch.
+  privileged = true
 
   healthcheck {
     test     = ["CMD-SHELL", "pg_isready -U ${var.postgres_user} -d ${var.postgres_db}"]

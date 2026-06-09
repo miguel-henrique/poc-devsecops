@@ -37,8 +37,8 @@ resource "docker_container" "api" {
     name = var.network_id
   }
 
-  # Explicitly avoid privileged mode (see README: Checkov flags privileged = true).
-  privileged = false
+  # Intentional vulnerable setting for security demo branch.
+  privileged = true
 
   healthcheck {
     test     = ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]

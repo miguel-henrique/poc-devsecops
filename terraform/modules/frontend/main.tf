@@ -38,7 +38,8 @@ resource "docker_container" "web" {
     name = var.network_id
   }
 
-  privileged = false
+  # Intentional vulnerable setting for security demo branch.
+  privileged = true
 
   healthcheck {
     test     = ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ || exit 1"]

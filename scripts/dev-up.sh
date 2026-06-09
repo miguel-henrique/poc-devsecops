@@ -299,12 +299,14 @@ main() {
 		presentation_note_ci
 		if command -v checkov >/dev/null 2>&1; then
 			if ! run_checkov_scan "$REPO_ROOT" 0; then
+				presentation_checkov_failed
 				err "Checkov falhou. Corrija os achados ou use --skip-checkov apenas para desenvolvimento."
 				exit 1
 			fi
 		else
 			presentation_checkov_hint_install
 			if ! run_checkov_scan "$REPO_ROOT" 1; then
+				presentation_checkov_failed
 				err "Checkov (imagem Docker) falhou. Verifique o Docker ou use --skip-checkov."
 				exit 1
 			fi

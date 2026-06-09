@@ -157,6 +157,17 @@ presentation_checkov_ok() {
 	echo ""
 }
 
+presentation_checkov_failed() {
+	echo ""
+	_c "$_C_YELLOW$_C_BOLD" "┌─────────────────────────────────────────────────────────────────────┐"
+	_c "$_C_YELLOW$_C_BOLD" "│  ⛔ Gate Checkov: bloqueado por vulnerabilidades                     │"
+	_c "$_C_YELLOW$_C_BOLD" "└─────────────────────────────────────────────────────────────────────┘"
+	_c "$_C_DIM" "     Resultado esperado para a branch de demonstração insegura."
+	_c "$_C_DIM" "     O provisionamento foi interrompido antes do terraform apply (fail-fast)."
+	_c "$_C_DIM" "     Consulte o documento da demo para mapear cada achado e o racional acadêmico."
+	echo ""
+}
+
 presentation_checkov_hint_install() {
 	_c "$_C_DIM" "     Dica: pip install checkov   ou   Docker puxará bridgecrew/checkov automaticamente."
 	echo ""
