@@ -37,8 +37,8 @@ resource "docker_container" "api" {
     name = var.network_id
   }
 
-  # Intentional vulnerable setting for security demo branch.
-  privileged = true
+  # Security baseline: keep least privilege at runtime.
+  privileged = false
 
   healthcheck {
     test     = ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]

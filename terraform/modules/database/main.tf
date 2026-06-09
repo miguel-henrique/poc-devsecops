@@ -32,8 +32,8 @@ resource "docker_container" "postgres" {
     ]
   }
 
-  # Intentional vulnerable setting for security demo branch.
-  privileged = true
+  # Security baseline: keep least privilege at runtime.
+  privileged = false
 
   healthcheck {
     test     = ["CMD-SHELL", "pg_isready -U ${var.postgres_user} -d ${var.postgres_db}"]
